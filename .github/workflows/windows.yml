@@ -1,0 +1,38 @@
+name: Windows build
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          architecture: x64
+      - run: python -m pip install -r requirements.txt -r requirements-build.txt
+      - run: python -m pip check
+      - run: python -m unittest discover -s tests -v
+      - run: node --check web/app.js
+      - run: python build_exe.py
+      - name: Build installer
+        run: |
+          $compiler = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path -LiteralPath $compiler)) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          & $compiler .\z-remote.iss
+      - run: python build_release.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: z-remote-windows
+          if-no-files-found: error
+          path: |
+            dist/Z-Remote-*-Windows-x64-Setup.exe
+            dist/Z-Remote-*-Windows-x64-Portable.zip
+            dist/SHA256SUMS.txt

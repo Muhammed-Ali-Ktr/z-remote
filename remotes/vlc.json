@@ -1,0 +1,52 @@
+{
+  "id": "vlc",
+  "title": "VLC · etkin pencere",
+  "columns": 2,
+  "items": [
+    {
+      "id": "key0",
+      "label": "Oynat / duraklat",
+      "icon": "⌨",
+      "action": {
+        "type": "key",
+        "key": "space"
+      }
+    },
+    {
+      "id": "key1",
+      "label": "Tam ekran",
+      "icon": "⌨",
+      "action": {
+        "type": "key",
+        "key": "f"
+      }
+    },
+    {
+      "id": "key2",
+      "label": "Sonraki",
+      "icon": "⌨",
+      "action": {
+        "type": "key",
+        "key": "n"
+      }
+    },
+    {
+      "id": "key3",
+      "label": "Önceki",
+      "icon": "⌨",
+      "action": {
+        "type": "key",
+        "key": "p"
+      }
+    },
+    {
+      "id": "key4",
+      "label": "Sessiz",
+      "icon": "⌨",
+      "action": {
+        "type": "key",
+        "key": "m"
+      }
+    }
+  ]
+}

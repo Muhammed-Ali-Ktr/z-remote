@@ -1,0 +1,22 @@
+{
+  "name": "Z-Remote",
+  "short_name": "Z-Remote",
+  "description": "Telefonunuzdan bilgisayarınızı kablosuz kontrol edin",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf9fe",
+  "theme_color": "#faf9fe",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

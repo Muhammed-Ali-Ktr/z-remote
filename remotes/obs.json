@@ -1,0 +1,44 @@
+{
+  "id": "obs",
+  "title": "OBS · etkin pencere",
+  "columns": 2,
+  "items": [
+    {
+      "id": "key1",
+      "label": "Geri al",
+      "icon": "⌨",
+      "action": {
+        "type": "hotkey",
+        "keys": [
+          "ctrl",
+          "z"
+        ]
+      }
+    },
+    {
+      "id": "key2",
+      "label": "Yinele",
+      "icon": "⌨",
+      "action": {
+        "type": "hotkey",
+        "keys": [
+          "ctrl",
+          "shift",
+          "z"
+        ]
+      }
+    },
+    {
+      "id": "key3",
+      "label": "Kaynağı ekrana sığdır",
+      "icon": "⌨",
+      "action": {
+        "type": "hotkey",
+        "keys": [
+          "ctrl",
+          "f"
+        ]
+      }
+    }
+  ]
+}

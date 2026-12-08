@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="tr" id="z-remote">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf9ff">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Z-Remote</title>
+</head>
+<body>
+  <main id="hub">
+    <header class="brand-bar">
+      <img class="brand-mark" src="/icon-192.png" width="40" height="40" alt="">
+      <strong>Z-Remote</strong>
+      <button id="homeOptions" class="quiet trailing" aria-label="Bağlantı seçenekleri" data-icon="options"></button>
+    </header>
+    <section id="home" class="welcome">
+      <h1>Merhaba <span aria-hidden="true">👋</span></h1>
+      <p>Bilgisayarlarınıza bağlanın ve kontrol edin.</p>
+    </section>
+    <section id="devices">
+      <div class="heading"><h2>Cihazlarım</h2><button id="add" class="chip">＋ Ekle</button></div>
+      <div id="pcList"></div>
+    </section>
+    <section id="library">
+      <div class="heading"><h2 id="libraryTitle">Hızlı Kumandalar</h2><button id="seeAll" class="text-link">Tümünü gör →</button></div>
+      <div id="tiles" class="tiles"></div>
+    </section>
+    <section id="settings" hidden>
+      <h1>Ayarlar</h1>
+      <div class="box">
+        <label for="sensitivitySlider">İmleç hassasiyeti</label>
+        <output id="sensitivityVal" for="sensitivitySlider"></output>
+        <input id="sensitivitySlider" type="range" min="0.5" max="3" step="0.1">
+      </div>
+      <button id="pairOpenBtn">Bu bilgisayarla eşleştir</button>
+      <button id="installBtn" hidden>Ana ekrana ekle</button>
+    </section>
+    <nav id="homeNav" aria-label="Ana gezinme"></nav>
+  </main>
+  <main id="control" hidden>
+    <header class="control-header">
+      <button id="back" class="quiet" aria-label="Ana sayfaya dön" data-icon="back"></button>
+      <span class="header-monitor" data-icon="pc"></span>
+      <div class="device-heading"><strong id="serverTitle">Bilgisayar</strong><small id="statusDot" role="status">Bağlanıyor…</small></div>
+      <button id="options" class="quiet trailing" aria-label="Bağlantı seçenekleri" data-icon="options"></button>
+    </header>
+    <section id="tab-touchpad" class="mode">
+      <div id="touchpadArea" aria-label="Dokunmatik yüzey">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <span class="pad-pointer" data-icon="touch"></span>
+        <small><span data-icon="gesture"></span> İki parmakla kaydır</small>
+        <b id="dragBadge" hidden>Sürükleme etkin</b>
+      </div>
+      <div class="mouse">
+        <button class="mouse-btn" data-btn="left"><span data-icon="mouse"></span>Sol</button>
+        <div class="scroll-buttons"><button id="scrollUp" aria-label="Yukarı kaydır" data-icon="up"></button><button id="scrollDown" aria-label="Aşağı kaydır" data-icon="down"></button></div>
+        <button class="mouse-btn" data-btn="right"><span data-icon="mouse"></span>Sağ</button>
+      </div>
+    </section>
+    <section id="tab-keyboard" class="mode" hidden>
+      <h2>Klavye</h2>
+      <label for="kbInput">Bilgisayara metin yaz</label>
+      <textarea id="kbInput" rows="3" placeholder="Metninizi girin"></textarea>
+      <div class="kb-send-row"><button id="sendTextBtn" class="primary">Metni gönder</button><button id="clearTextBtn">Temizle</button></div>
+      <div id="keyGrid" class="key-grid"></div>
+    </section>
+    <section id="tab-remotes" class="mode" hidden>
+      <h2 id="remoteName">Kumandalar</h2>
+      <div id="remoteSelector"></div>
+      <div id="remoteGrid"></div>
+    </section>
+    <label class="volume"><span data-icon="volume"></span><input type="range" id="volume" aria-label="Bilgisayarın ses seviyesi" min="0" max="100" disabled><output id="volValue" for="volume">—</output></label>
+    <nav id="modeNav" aria-label="Kontrol modu"></nav>
+  </main>
+  <dialog id="addDialog">
+    <h2>Bilgisayar ekle</h2><p>Windows uygulamasındaki QR kodunu telefon kamerasıyla okutun veya bilgisayarın yerel adresini girin.</p>
+    <form id="addressForm"><label for="address">Bilgisayar adresi</label><input id="address" required autocapitalize="off" spellcheck="false" placeholder="192.168.1.34:9002"><button class="primary">Adresi kaydet</button></form>
+    <button id="pairHere">Bu bilgisayarı eşleştir</button><button data-close>Kapat</button>
+  </dialog>
+  <dialog id="pinModal">
+    <form id="pinForm"><h2>Telefonu eşleştir</h2><label for="pinInput">Windows uygulamasındaki altı haneli PIN kodu</label>
+      <input id="pinInput" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+      <p id="pinError" role="alert"></p><button id="pairSubmitBtn" class="primary">Bağlan</button><button type="button" id="dismissPin">Vazgeç</button>
+    </form>
+  </dialog>
+  <dialog id="connectionDialog">
+    <h2>Bağlantı seçenekleri</h2><p id="connectionInfo"></p>
+    <button id="retry">Yeniden bağlan</button><button id="middleClick">Orta tık</button>
+    <button id="newConnection">Bilgisayar ekle</button><button id="disconnect">Bağlantıyı kes</button><button data-close>Kapat</button>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>

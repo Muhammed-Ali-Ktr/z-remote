@@ -1,0 +1,16 @@
+{
+  "id": "media",
+  "title": "Medya & Ses",
+  "columns": 3,
+  "items": [
+    { "id": "prev", "label": "Önceki", "icon": "⏮", "action": { "type": "media", "key": "previous" } },
+    { "id": "play", "label": "Oynat / Dur", "icon": "⏯", "variant": "primary", "action": { "type": "media", "key": "play_pause" } },
+    { "id": "next", "label": "Sonraki", "icon": "⏭", "action": { "type": "media", "key": "next" } },
+    { "id": "vol_dn", "label": "Ses -", "icon": "🔉", "action": { "type": "media", "key": "volume_down" } },
+    { "id": "mute", "label": "Sessiz", "icon": "🔇", "action": { "type": "media", "key": "volume_mute" } },
+    { "id": "vol_up", "label": "Ses +", "icon": "🔊", "action": { "type": "media", "key": "volume_up" } },
+    { "id": "seek_back", "label": "-10 sn", "icon": "⏪", "action": { "type": "key", "key": "left" } },
+    { "id": "fullscreen", "label": "Tam Ekran", "icon": "⛶", "action": { "type": "key", "key": "f" } },
+    { "id": "seek_fwd", "label": "+10 sn", "icon": "⏩", "action": { "type": "key", "key": "right" } }
+  ]
+}

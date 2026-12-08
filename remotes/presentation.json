@@ -1,0 +1,12 @@
+{
+  "id": "presentation",
+  "title": "Sunum",
+  "columns": 2,
+  "items": [
+    { "id": "start", "label": "Sunumu Başlat", "icon": "▶", "variant": "primary", "action": { "type": "key", "key": "f5" } },
+    { "id": "exit", "label": "Sunumdan Çık", "icon": "✖", "action": { "type": "key", "key": "esc" } },
+    { "id": "prev_slide", "label": "Önceki Slayt", "icon": "⬅", "action": { "type": "key", "key": "left" } },
+    { "id": "next_slide", "label": "Sonraki Slayt", "icon": "➡", "variant": "primary", "action": { "type": "key", "key": "right" } },
+    { "id": "black", "label": "Siyah Ekran (B)", "icon": "⬛", "span": 2, "action": { "type": "key", "key": "b" } }
+  ]
+}

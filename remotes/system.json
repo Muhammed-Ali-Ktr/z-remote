@@ -1,0 +1,15 @@
+{
+  "id": "system",
+  "title": "Sistem & Kısayollar",
+  "columns": 3,
+  "items": [
+    { "id": "copy", "label": "Kopyala", "icon": "📋", "action": { "type": "hotkey", "keys": ["ctrl", "c"] } },
+    { "id": "paste", "label": "Yapıştır", "icon": "📥", "action": { "type": "hotkey", "keys": ["ctrl", "v"] } },
+    { "id": "undo", "label": "Geri Al", "icon": "↩", "action": { "type": "hotkey", "keys": ["ctrl", "z"] } },
+    { "id": "alt_tab", "label": "Pencere Değiş", "icon": "🗖", "action": { "type": "hotkey", "keys": ["alt", "tab"] } },
+    { "id": "win_d", "label": "Masaüstü", "icon": "🖥", "action": { "type": "hotkey", "keys": ["win", "d"] } },
+    { "id": "close_tab", "label": "Sekme Kapat", "icon": "❎", "action": { "type": "hotkey", "keys": ["ctrl", "w"] } },
+    { "id": "lock", "label": "Ekranı Kilitle", "icon": "🔒", "span": 2, "variant": "danger", "action": { "type": "power", "action": "lock" } },
+    { "id": "sleep", "label": "Uyku Modu", "icon": "🌙", "variant": "danger", "action": { "type": "power", "action": "sleep" } }
+  ]
+}
