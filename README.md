@@ -4,20 +4,22 @@
 
 Turn your phone or mobile browser into a remote control for a Windows PC on the same local network. [Türkçe](README.tr.md)
 
-Version 1.0.0 · Initial release candidate
+Version 1.1.0
 
 Developed by Muhammet Ali Kıtır at [Zift Studio](https://ziftstudio.site/). [Developer portfolio](https://muhammetalikitir.com/)
 
 ## Features
 
 - Pair using a QR code or a six-digit PIN, view connected devices, revoke access, and pause remote input from Windows.
+- Hold to drag, type live or send a draft, and browse photos and slides from Media.
+- Experimental Z Mic requires the 1.1 Flutter app and VB-CABLE on Windows. Choose CABLE Output in your call app. Audio travels unencrypted over the local network. Use only trusted networks. Sharing stops when the app goes into the background.
 - Move the Windows pointer, click, scroll with two fingers, and drag from the touchpad. Send Unicode text and keyboard shortcuts.
 - Control playback, Windows volume, slides, and system lock or sleep. VLC and OBS presets send shortcuts to the active window. Add custom remotes as JSON files.
 - Keep a list of computers on the phone and check their reachability. Consume the same control interface in a browser or in the Flutter app.
 
 ## Install on Windows
 
-When the first release is published, download the installer or portable ZIP from [GitHub Releases](https://github.com/Muhammed-Ali-Ktr/z-remote/releases) and verify it against `SHA256SUMS.txt`. Run the installer and open **Z-Remote** from Start, or extract the portable ZIP and run `z-remote.exe`.
+Download the installer or portable ZIP from [GitHub Releases](https://github.com/Muhammed-Ali-Ktr/z-remote/releases) and verify it against `SHA256SUMS.txt`. Run the installer and open **Z-Remote** from Start, or extract the portable ZIP and run `z-remote.exe`.
 
 The setup installs for the current Windows user. You can remove it from **Settings → Apps → Installed apps**. Close any running portable copy from the system tray before opening the installed copy.
 

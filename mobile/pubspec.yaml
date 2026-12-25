@@ -1,7 +1,7 @@
 name: z_remote
 description: Z-Remote Android ve iOS kumandası
 publish_to: none
-version: 1.0.0+1
+version: 1.1.0+2
 environment:
   sdk: ^3.14.0
 dependencies:
@@ -10,6 +10,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   material_ui: ^1.1.0
+  record: ^6.1.2
   mobile_scanner: ^7.5.0
   shared_preferences: ^2.5.5
   webview_flutter: ^4.9.0

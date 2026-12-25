@@ -155,3 +155,37 @@ dialog button { margin: 10px 4px 0 0; }
   .pad-pointer { width: 40px; height: 40px; }
 }
 
+
+/* Compact control surface */
+#control { padding-inline: max(9px,env(safe-area-inset-left)) max(9px,env(safe-area-inset-right)); gap: 7px; }
+#tab-touchpad { gap: 8px; }
+#touchpadArea {
+  background: radial-gradient(#d8d0ec 1px,transparent 1.2px) center / 18px 18px, linear-gradient(145deg,#f7f5ff,#ebe6fb);
+  border: 2px solid white;
+}
+#touchpadArea small { left: 12px; right: 12px; justify-content: center; font-size: clamp(.65rem,3vw,.8rem); }
+#touchpadArea:has(#dragBadge:not([hidden])) { outline: 2px solid var(--brand); outline-offset:-2px; }
+#touchpadArea > * { pointer-events:none; }
+.pad-pointer { background:#f6f3ff; color:var(--brand); }
+.mouse-btn { background:white; border:1px solid var(--line); touch-action:manipulation; }
+[data-btn=left] { touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+.mouse-btn.held,.mouse-btn:active { background:var(--brand); color:white; }
+#modeNav { gap:2px; padding:4px; border-radius:18px; background:white; border:1px solid var(--line); }
+#modeNav button { font-size:clamp(.64rem,2.8vw,.8rem); }
+#modeNav.recording [data-page=mic] { color:#b52046; background:#ffebf1; }
+.typing,.stepper { display:flex; align-items:center; justify-content:space-between; font-weight:600; gap:6px; margin-bottom:10px; }
+.typing select { font:inherit; font-size:.86rem; border:1px solid var(--line); color:var(--brand); border-radius:12px; padding:12px 6px; background:white; }
+.libraries { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-bottom:14px; }
+.libraries button { color:var(--brand); background:var(--pale); padding-inline:4px; }
+.stepper { border:1px solid var(--line); background:white; border-radius:16px; padding:4px; }
+.stepper button { width:28%; font-size:1.2rem; }
+#tab-mic { padding:18px 12px; text-align:center; }
+#tab-mic p { margin:14px auto; max-width:360px; font-size:.9rem; }
+#micToggle { display:grid; place-items:center; margin:32px auto; background:var(--brand); color:white; border-radius:50%; width:108px; height:108px; box-shadow:0 0 0 12px var(--pale); }
+#micToggle.active { background:#b52046; box-shadow:0 0 0 12px #ffebf1; }
+#micToggle .glyph { width:46px; height:46px; }
+@media (max-height:470px) {
+  #modeNav .glyph,.pad-pointer,#touchpadArea small { display:none; }
+  #control { gap:3px; }
+  #modeNav button { padding:3px; min-height:34px; }
+}

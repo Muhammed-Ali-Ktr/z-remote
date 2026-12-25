@@ -16,6 +16,7 @@ from typing import Callable
 from aiohttp import WSMsgType, web
 
 from server import VERSION, get_resource_path
+from server.microphone import Microphone
 from server.audio import endpoint_volume
 from server.auth import AuthManager
 from server.discovery import MdnsAdvertiser, get_local_ip
@@ -45,6 +46,7 @@ class RemoteServer:
     _active_ws: set[web.WebSocketResponse] = field(default_factory=set)
     _bound_port: int | None = None
 
+    mic: Microphone = field(default_factory=Microphone)
     paused: bool = False
     allow_power: bool = True
     devices: dict[str, tuple[str, str, str]] = field(default_factory=dict, repr=False)
@@ -170,7 +172,8 @@ class RemoteServer:
                     await ws.close(code=1008)
                     break
                 if msg.type == WSMsgType.BINARY and not self.paused:
-                    self._handle_binary_frame(msg.data)
+                    if not self.mic.feed(ws, msg.data):
+                        self._handle_binary_frame(msg.data)
                 elif msg.type == WSMsgType.TEXT:
                     try:
                         await self._handle_text_frame(ws, msg.data)
@@ -179,6 +182,7 @@ class RemoteServer:
                 elif msg.type == WSMsgType.ERROR:
                     break
         finally:
+            self.mic.stop(ws)
             self.sessions.pop(ws, None)
             self._release_buttons(ws)
             if self.auth.verify_token(token) and token not in self.sessions.values():
@@ -220,7 +224,16 @@ class RemoteServer:
             return
         if self.paused:
             return
-        if msg_type == "click":
+        if msg_type == "mic_start":
+            error = self.mic.start(ws)
+            await ws.send_json({"type": "mic", "error": error})
+        elif msg_type == "mic_stop":
+            self.mic.stop(ws)
+        elif msg_type == "library":
+            from server.libraries import open_library
+            if not open_library(payload.get("kind")):
+                await ws.send_json({"type": "input_error"})
+        elif msg_type == "click":
             self._click(ws, str(payload.get("button", "left")), str(payload.get("action", "tap")))
         elif msg_type == "text":
             self.input_ctrl.type_text(str(payload.get("value", "")))
@@ -262,6 +275,7 @@ class RemoteServer:
             self.paused = paused
             if paused:
                 for ws in self.sessions:
+                    self.mic.stop(ws)
                     self._release_buttons(ws)
                 self.touchpad.reset()
             self._notify_clients()

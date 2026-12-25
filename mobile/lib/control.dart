@@ -1,3 +1,7 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:record/record.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -13,6 +17,101 @@ class ComputerControl extends StatefulWidget {
 
 class _ComputerControlState extends State<ComputerControl> {
   late final WebViewController controller;
+  final recorder = AudioRecorder();
+  StreamSubscription<List<int>>? audio;
+  int generation = 0;
+  bool starting = false;
+  late final AppLifecycleListener lifecycle;
+
+  Future<void> stopAudio() async {
+    generation++;
+    final old = audio;
+    audio = null;
+    await old?.cancel();
+    if (old != null) await recorder.stop();
+  }
+
+  Future<void> startAudio() async {
+    if (starting || audio != null || !mounted) return;
+    starting = true;
+    final id = ++generation;
+    try {
+      final consent = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: const Text('Mikrofonu paylaş'),
+          content: Text(
+            'Sesiniz ${widget.address.host} adresine iletilecek. Yalnızca güvendiğiniz ağda devam edin.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Vazgeç'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Paylaş'),
+            ),
+          ],
+        ),
+      );
+      if (consent != true ||
+          id != generation ||
+          !await recorder.hasPermission()) {
+        throw StateError('İzin verilmedi');
+      }
+      if (id != generation || !mounted) return;
+      final stream = await recorder.startStream(
+        const RecordConfig(
+          encoder: AudioEncoder.pcm16bits,
+          sampleRate: 48000,
+          numChannels: 1,
+        ),
+      );
+      if (id != generation || !mounted) {
+        await recorder.stop();
+        return;
+      }
+      audio = stream.listen(
+        (data) async {
+          for (int i = 0; i < data.length && generation == id; i += 9600) {
+            final part = data.sublist(
+              i,
+              i + 9600 < data.length ? i + 9600 : data.length,
+            );
+            try {
+              await controller.runJavaScript(
+                "window.micData?.('${base64Encode(part)}')",
+              );
+            } catch (_) {
+              await stopAudio();
+            }
+          }
+        },
+        onError: (_) => endAudio(),
+        onDone: () {
+          if (generation == id) endAudio();
+        },
+      );
+    } catch (_) {
+      if (id == generation) await endAudio();
+    } finally {
+      starting = false;
+    }
+  }
+
+  Future<void> endAudio() async {
+    await stopAudio();
+    if (mounted) await controller.runJavaScript('window.micData?.(null)');
+  }
+
+  @override
+  void dispose() {
+    lifecycle.dispose();
+    stopAudio().whenComplete(recorder.dispose);
+    super.dispose();
+  }
+
   bool loading = true;
   bool failed = false;
 
@@ -20,7 +119,16 @@ class _ComputerControlState extends State<ComputerControl> {
   void initState() {
     super.initState();
     controller = WebViewController();
-    configure();
+    lifecycle = AppLifecycleListener(onPause: endAudio);
+    controller
+        .addJavaScriptChannel(
+          'ZMic',
+          onMessageReceived: (message) {
+            if (message.message == 'start') startAudio();
+            if (message.message == 'stop') stopAudio();
+          },
+        )
+        .then((_) => configure());
   }
 
   Future<void> configure() async {
@@ -65,6 +173,7 @@ class _ComputerControlState extends State<ComputerControl> {
             }
             return NavigationDecision.navigate;
           },
+          onPageStarted: (_) => stopAudio(),
           onPageFinished: (_) {
             if (mounted) setState(() => loading = false);
           },

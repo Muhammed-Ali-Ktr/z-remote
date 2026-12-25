@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Expand the touchpad and support long press or left-button drag.
+- Add live keyboard input, photo and slide navigation, and Windows media folder shortcuts.
+- Stream foreground microphone audio from the Flutter app to VB-CABLE on Windows (experimental).
+
 ## 1.0.0
 
 - Use the Z-Remote pointer logo across the desktop app, mobile app, installer and browser.

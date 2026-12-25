@@ -4,7 +4,7 @@
 
 Telefonunu aynı yerel ağdaki bir Windows bilgisayarın kumandasına dönüştür. [English](README.md)
 
-Sürüm 1.0.0 · İlk yayın adayı
+Sürüm 1.1.0 · [Yeni özellikler ve Z Mic kurulumu](docs/publication/v1.1.0.md)
 
 Muhammet Ali Kıtır tarafından [Zift Studio](https://ziftstudio.site/) çatısı altında geliştirildi. [Geliştirici portföyü](https://muhammetalikitir.com/)
 
@@ -16,7 +16,7 @@ Muhammet Ali Kıtır tarafından [Zift Studio](https://ziftstudio.site/) çatıs
 
 ## Kurulum ve bağlantı
 
-İlk sürüm yayımlandığında [GitHub Releases](https://github.com/Muhammed-Ali-Ktr/z-remote/releases) sayfasından kurulum dosyasını veya taşınabilir ZIP’i indir. Dosyayı `SHA256SUMS.txt` ile doğrula. Kurulumdan sonra Başlat menüsünden Z-Remote’u aç. Taşınabilir sürüm için ZIP’i açıp `z-remote.exe` dosyasını çalıştır.
+[GitHub Releases](https://github.com/Muhammed-Ali-Ktr/z-remote/releases) sayfasından kurulum dosyasını veya taşınabilir ZIP’i indir. Dosyayı `SHA256SUMS.txt` ile doğrula. Kurulumdan sonra Başlat menüsünden Z-Remote’u aç. Taşınabilir sürüm için ZIP’i açıp `z-remote.exe` dosyasını çalıştır.
 
 Telefonu ve bilgisayarı aynı güvenilir yerel ağa bağla. Windows uygulamasında **Genel Bakış** bölümündeki QR kodu telefon kamerasıyla okut. Mobil uygulamada **Ekle** üzerinden QR kodu veya yerel adres ve PIN’i kullanabilirsin. Bağlantı şifrelenmez. Sunucu yeniden başlarsa güncel PIN ile yeniden eşleştir.
 

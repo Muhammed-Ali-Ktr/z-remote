@@ -17,6 +17,7 @@ const surface = Color(0xfffaf9fd);
 const border = Color(0xffdedbe9);
 const remotes = [
   ('Medya', Icons.play_circle_outline, 'medya'),
+  ('Mikrofon', Icons.mic_none_rounded, 'mikrofon'),
   ('Sunum', Icons.slideshow_outlined, 'sunum'),
   ('Sistem', Icons.power_settings_new, 'sistem'),
   ('VLC', Icons.traffic_outlined, 'vlc'),

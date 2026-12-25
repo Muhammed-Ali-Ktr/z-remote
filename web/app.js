@@ -6,7 +6,7 @@
     ['Cihazlar', 'pc', 'devices'], ['Ayarlar', 'settings', 'settings'],
   ];
   const modes = [
-    ['Dokunmatik', 'touch', 'touchpad'], ['Klavye', 'keyboard', 'keyboard'],
+    ['Fare', 'touch', 'touchpad'], ['Klavye', 'keyboard', 'keyboard'], ['Mikrofon','mic','mic'],
     ['Medya', 'media', 'media'], ['Sistem', 'power', 'system'],
   ];
   const catalog = [
@@ -14,6 +14,7 @@
     ['VLC', 'vlc', 'vlc'], ['OBS', 'obs', 'obs'], ['Özel', 'grid', 'custom'],
   ];
   const glyphs = {
+    mic: 'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0z M5 11a7 7 0 0 0 14 0 M12 18v4 M9 22h6',
     home: 'M3 11l9-8 9 8v10h-6v-7H9v7H3z',
     grid: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
     pc: 'M2 4h20v13H2z M12 17v4 M7 21h10',
@@ -52,7 +53,7 @@
   const sensitivityVal = byId('sensitivityVal');
   const params = new URLSearchParams(location.search);
   const nativeShell = params.get('uygulama') === '1';
-  const deepLinks = { kontrol:'touchpad', medya:'media', sunum:'presentation', sistem:'system', vlc:'vlc', obs:'obs', ozel:'custom' };
+  const deepLinks = { kontrol:'touchpad', mikrofon:'mic', medya:'media', sunum:'presentation', sistem:'system', vlc:'vlc', obs:'obs', ozel:'custom' };
   const initialMode = deepLinks[location.hash.slice(1)];
   let selectedMode = initialMode || 'touchpad';
   let token = localStorage.getItem(TOKEN_KEY) || '';
@@ -158,10 +159,12 @@
     ws.send(buffer);
   }
   function updateControls(message) {
+    if (!canControl() && live) kbInput.value = previousText = '';
+    kbInput.disabled = live && !canControl();
     const online = ws?.readyState === WebSocket.OPEN;
     byId('statusDot').textContent = message || (paused ? 'Ⅱ Kontrol duraklatıldı' : online ? '● Bağlı' : '○ Bağlantı kesildi');
     byId('statusDot').classList.toggle('online', online && !paused);
-    for (const btn of document.querySelectorAll('.mouse button, #sendTextBtn, #keyGrid button, .remote-item')) {
+    for (const btn of document.querySelectorAll('.mouse button, #mediaTools button, #micToggle, #sendTextBtn, #keyGrid button, .remote-item')) {
       btn.disabled = !canControl() || (!allowPower && btn.dataset.power === 'true');
     }
     const available = online && Number.isFinite(volume);
@@ -170,7 +173,44 @@
     byId('volValue').textContent = available ? '%' + volume : '—';
     byId('volume').title = available ? 'Bilgisayarın ses seviyesi' : 'Ses düzeyi alınamadı';
   }
+  let recording = false;
+  let pendingMic = false;
+  function stopMic(message = 'Mikrofon kapalı') {
+    if (pendingMic || recording) {
+      window.ZMic?.postMessage('stop');
+      sendJson({type:'mic_stop'});
+    }
+    pendingMic = recording = false;
+    byId('micStatus').textContent = message;
+    byId('micToggle').classList.remove('active');
+    byId('modeNav').classList.remove('recording');
+  }
+  byId('micToggle').onclick = () => {
+    if (pendingMic || recording) return stopMic();
+    if (!window.ZMic) return stopMic('Mikrofon için Z-Remote 1.1 mobil uygulamasından bağlanın.');
+    pendingMic = true;
+    byId('micStatus').textContent = 'Bağlantı hazırlanıyor…';
+    sendJson({type:'mic_start'});
+  };
+  window.micData = data => {
+    if (!pendingMic && !recording) return;
+    if (!data || !canControl()) return stopMic('Aktarım durdu. Mikrofon iznini kontrol edin.');
+    if (!recording) {
+      recording = true;
+      pendingMic = false;
+      byId('micStatus').textContent = 'Yayında · Durdurmak için dokunun';
+      byId('micToggle').classList.add('active');
+      byId('modeNav').classList.add('recording');
+    }
+    if (ws.bufferedAmount > 12000) return;
+    const bytes = Uint8Array.from(atob(data), c => c.charCodeAt(0));
+    const frame = new Uint8Array(bytes.length + 1);
+    frame[0] = 3;
+    frame.set(bytes, 1);
+    ws.send(frame);
+  };
   function stopSocket() {
+    stopMic();
     clearTimeout(reconnectTimer);
     clearTimeout(connectTimer);
     resetGesture();
@@ -223,13 +263,18 @@
       if (ws !== socket) return;
       let state;
       try { state = JSON.parse(event.data); } catch { return; }
+      if (state?.type === 'mic' && pendingMic) {
+        if (state.error) stopMic(state.error);
+        else window.ZMic.postMessage('start');
+        return;
+      }
       if (state?.type === 'input_error') {
         updateControls('● Bağlı · Girdi gönderilemedi');
         return;
       }
       if (state?.type !== 'state') return;
       lastStateAt = performance.now();
-      if (state.paused && !paused) resetGesture();
+      if (state.paused && !paused) { resetGesture(); stopMic(); }
       paused = Boolean(state.paused);
       allowPower = state.allow_power !== false;
       volume = state.volume;
@@ -239,6 +284,7 @@
       if (ws !== socket) return;
       clearTimeout(connectTimer);
       resetGesture();
+      stopMic();
       ws = null;
       volume = null;
       paused = false;
@@ -321,6 +367,39 @@
     }
   }
 
+  let holdTimer;
+  let heldPointer = null;
+  const leftButton = document.querySelector('[data-btn=left]');
+  function releaseLeft() {
+    if (heldPointer === null) return;
+    flushMotion();
+    heldPointer = null;
+    leftButton.classList.remove('held');
+    dragBadge.hidden = true;
+    sendJson({type:'click',button:'left',action:'up'});
+  }
+  leftButton.addEventListener('pointerdown', event => {
+    if (!canControl() || heldPointer !== null || isDragging || event.button !== 0) return;
+    clearTimeout(holdTimer);
+    heldPointer = event.pointerId;
+    leftButton.setPointerCapture(heldPointer);
+    leftButton.classList.add('held');
+    dragBadge.hidden = false;
+    sendJson({type:'click',button:'left',action:'down'});
+  });
+  for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+    leftButton.addEventListener(type, event => {
+      if (event.pointerId === heldPointer) releaseLeft();
+    });
+  }
+  function beginDrag() {
+    if (heldPointer !== null || !canControl() || activeTouches.size !== 1 || movedDist >= 9 || twoFingerStart) return;
+    lastTapTime = 0;
+    isDragging = true;
+    dragBadge.hidden = false;
+    sendJson({type:'click', button:'left', action:'down'});
+    navigator.vibrate?.(18);
+  }
   touchpadArea.addEventListener('touchstart', (e) => {
     e.preventDefault();
     for (const t of e.changedTouches) {
@@ -328,17 +407,16 @@
     }
 
     if (!canControl()) { resetGesture(); return; }
-    if (e.touches.length === 1) {
+    if (e.targetTouches.length === 1) {
       startTime = Date.now();
       movedDist = 0;
       twoFingerStart = false;
 
-      if (startTime - lastTapTime < 260) {
-        isDragging = true;
-        dragBadge.hidden = false;
-        sendJson({ type: 'click', button: 'left', action: 'down' });
-      }
-    } else if (e.touches.length === 2) {
+      clearTimeout(holdTimer);
+      if (startTime - lastTapTime < 260) beginDrag();
+      else holdTimer = setTimeout(beginDrag, 340);
+    } else if (e.targetTouches.length === 2) {
+      clearTimeout(holdTimer);
       twoFingerStart = true;
       twoFingerMoved = 0;
       if (isDragging) {
@@ -351,8 +429,8 @@
 
   touchpadArea.addEventListener('touchmove', (e) => {
     e.preventDefault();
-    if (e.touches.length === 1 && !twoFingerStart) {
-      const t = e.touches[0];
+    if (e.targetTouches.length === 1 && !twoFingerStart) {
+      const t = e.targetTouches[0];
       const prev = activeTouches.get(t.identifier);
       if (prev) {
         const dx = t.clientX - prev.x;
@@ -363,11 +441,11 @@
         scheduleFlush();
       }
       activeTouches.set(t.identifier, { x: t.clientX, y: t.clientY });
-    } else if (e.touches.length === 2) {
+    } else if (e.targetTouches.length === 2) {
       let sumDx = 0;
       let sumDy = 0;
       let count = 0;
-      for (const t of e.touches) {
+      for (const t of e.targetTouches) {
         const prev = activeTouches.get(t.identifier);
         if (prev) {
           sumDx += t.clientX - prev.x;
@@ -393,17 +471,20 @@
       activeTouches.delete(t.identifier);
     }
 
-    if (e.touches.length === 0) {
+    clearTimeout(holdTimer);
+    if (e.targetTouches.length === 0) {
       flushMotion();
       const elapsed = Date.now() - startTime;
       if (isDragging) {
         isDragging = false;
         dragBadge.hidden = true;
         sendJson({ type: 'click', button: 'left', action: 'up' });
+      } else if (heldPointer !== null) {
+        lastTapTime = 0;
       } else if (twoFingerStart && twoFingerMoved < 14 && elapsed < 260) {
         sendJson({ type: 'click', button: 'right', action: 'tap' });
         navigator.vibrate?.(15);
-      } else if (!twoFingerStart && movedDist < 10 && elapsed < 220) {
+      } else if (!twoFingerStart && movedDist < 10 && elapsed < 340) {
         sendJson({ type: 'click', button: 'left', action: 'tap' });
         lastTapTime = Date.now();
         navigator.vibrate?.(10);
@@ -414,7 +495,8 @@
 
   // Fare butonları
   document.querySelectorAll('.mouse-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', event => {
+      if (btn === leftButton && event.detail !== 0) return;
       sendJson({ type: 'click', button: btn.dataset.btn, action: 'tap' });
       navigator.vibrate?.(12);
     });
@@ -426,21 +508,54 @@
     localStorage.setItem(SENS_KEY, String(sensitivity));
   });
 
+  for (const button of document.querySelectorAll('#mediaTools button')) {
+    const {key,kind} = button.dataset;
+    button.onclick = () => sendJson(key ? {type:'key',key} : {type:'library',kind});
+  }
+
   // --- Klavye ---
   const kbInput = document.getElementById('kbInput');
+  let previousText = '';
+  let live = localStorage.getItem('typingMode') === 'live';
+  function setTypingMode(mode) {
+    live = mode === 'live';
+    for (const select of document.querySelectorAll('.typingMode')) select.value = mode;
+    byId('sendTextBtn').hidden = live;
+    kbInput.disabled = live && !canControl();
+    kbInput.placeholder = live ? 'Etkin pencereye anında yazılır' : 'Metninizi girin';
+    previousText = kbInput.value = '';
+    localStorage.setItem('typingMode', mode);
+  }
+  for (const select of document.querySelectorAll('.typingMode')) {
+    select.onchange = () => setTypingMode(select.value);
+  }
+  setTypingMode(live ? 'live' : 'send');
+  function syncText(event) {
+    if (!live || !canControl() || event.isComposing) return;
+    const before = Array.from(previousText), after = Array.from(kbInput.value);
+    let common = 0;
+    while (common < before.length && before[common] === after[common]) common++;
+    for (let i = common; i < before.length; i++) sendJson({type:'key',key:'backspace'});
+    if (common < after.length) sendJson({type:'text',value:after.slice(common).join('')});
+    previousText = kbInput.value;
+  }
+  kbInput.addEventListener('input', syncText);
+  kbInput.addEventListener('compositionend', syncText);
   document.getElementById('sendTextBtn').addEventListener('click', () => {
-    if (!kbInput.value || !canControl()) return;
+    if (live || !kbInput.value || !canControl()) return;
     sendJson({ type: 'text', value: kbInput.value });
     kbInput.value = '';
     navigator.vibrate?.(12);
   });
 
   document.getElementById('clearTextBtn').addEventListener('click', () => {
-    kbInput.value = '';
+    previousText = kbInput.value = '';
   });
 
 
   function resetGesture() {
+    releaseLeft();
+    clearTimeout(holdTimer);
     if (isDragging) sendJson({ type: 'click', button: 'left', action: 'up' });
     isDragging = false;
     dragBadge.hidden = true;
@@ -452,7 +567,7 @@
   touchpadArea.addEventListener('touchcancel', resetGesture);
   window.addEventListener('pagehide', resetGesture);
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) resetGesture();
+    if (document.hidden) { resetGesture(); stopMic(); }
     else if (wantConnection) connect();
   });
 
@@ -549,9 +664,12 @@
   }
   function switchMode(mode) {
     resetGesture();
+    if (live && selectedMode !== mode) previousText = kbInput.value = '';
     selectedMode = mode;
-    const panel = ['touchpad', 'keyboard'].includes(mode) ? mode : 'remotes';
-    for (const id of ['touchpad', 'keyboard', 'remotes']) byId('tab-' + id).hidden = id !== panel;
+    byId('mediaTools').hidden = mode !== 'media';
+    byId('volume').closest('label').hidden = mode === 'touchpad' || mode === 'keyboard';
+    const panel = ['touchpad', 'keyboard', 'mic'].includes(mode) ? mode : 'remotes';
+    for (const id of ['touchpad', 'keyboard', 'mic', 'remotes']) byId('tab-' + id).hidden = id !== panel;
     setActive(byId('modeNav'), mode);
     if (panel === 'remotes') renderRemotes();
     updateControls();
@@ -571,6 +689,7 @@
     ['←','left'], ['↑','up'], ['↓','down'], ['→','right']];
   for (const [name, key] of keys) {
     addButton(byId('keyGrid'), name, null, () => {
+      if (live) previousText = kbInput.value = '';
       sendJson(key.includes(',') ? { type:'hotkey', keys:key.split(',') } : { type:'key', key });
     });
   }

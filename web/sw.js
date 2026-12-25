@@ -1,4 +1,4 @@
-const CACHE_NAME = 'z-remote-shell-v3';
+const CACHE_NAME = 'z-remote-shell-v4';
 const SHELL_ASSETS = ['/', '/styles.css', '/app.js', '/manifest.json', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (event) => {
