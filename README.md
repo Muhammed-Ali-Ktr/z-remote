@@ -4,18 +4,22 @@
 
 Turn your phone or mobile browser into a remote control for a Windows PC on the same local network. [Türkçe](README.tr.md)
 
-Version 1.1.0
+**v1.1.0 · Windows x64** &nbsp; [Download installer](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/Z-Remote-1.1.0-Windows-x64-Setup.exe) · [Portable ZIP](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/Z-Remote-1.1.0-Windows-x64-Portable.zip) · [SHA-256](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/SHA256SUMS.txt)
 
-Developed by Muhammet Ali Kıtır at [Zift Studio](https://ziftstudio.site/). [Developer portfolio](https://muhammetalikitir.com/)
+**Try it now** · Open Z-Remote on Windows and scan the QR code with your phone camera. The touchpad, keyboard and media controls work in the browser without an account. **Z Mic** also requires the mobile app and VB-CABLE.
 
-## Features
+Touchpad | Keyboard | Media | Microphone
+:---: | :---: | :---: | :---:
+![Touchpad](docs/screenshots/touchpad.png) | ![Keyboard](docs/screenshots/keyboard.png) | ![Media](docs/screenshots/media.png) | ![Microphone](docs/screenshots/mic.png)
 
-- Pair using a QR code or a six-digit PIN, view connected devices, revoke access, and pause remote input from Windows.
-- Hold to drag, type live or send a draft, and browse photos and slides from Media.
-- Experimental Z Mic requires the 1.1 Flutter app and VB-CABLE on Windows. Choose CABLE Output in your call app. Audio travels unencrypted over the local network. Use only trusted networks. Sharing stops when the app goes into the background.
-- Move the Windows pointer, click, scroll with two fingers, and drag from the touchpad. Send Unicode text and keyboard shortcuts.
-- Control playback, Windows volume, slides, and system lock or sleep. VLC and OBS presets send shortcuts to the active window. Add custom remotes as JSON files.
-- Keep a list of computers on the phone and check their reachability. Consume the same control interface in a browser or in the Flutter app.
+## What’s new in 1.1.0
+
+- **Move a window.** Point at its title bar, then press and hold on the expanded touchpad and drag. You can also hold **Sol** with one finger and move another across the pad. Double-tap to maximize or restore. Scroll with two fingers.
+- **Choose how to type.** In **Ayarlar → Klavye modu** or on the keyboard screen, choose **Anında yaz** for live typing or **Önce yaz, sonra gönder** to edit a draft before sending it. In live mode, keep the PC cursor at the end of the text and clear the phone field before changing targets.
+- **Browse photos and slides.** The **Fotoğraf**, **Ses** and **Video** buttons open the Windows Pictures, Music and Videos folders. Focus the viewer or presentation on the PC and use the arrows on the corresponding row.
+- **Use your phone as a microphone.** Z Mic stays on while you switch between remote tabs. Sending the app to the background stops sharing.
+
+You can also control playback and Windows volume, use VLC and OBS shortcuts, lock or sleep the PC, and add custom JSON remotes. From Windows, view paired devices, revoke access or pause control.
 
 ## Install on Windows
 
@@ -35,9 +39,15 @@ A PIN lasts five minutes. A temporary connection loss is retried automatically. 
 
 The local connection uses HTTP and WebSocket. PIN pairing authorizes devices, and transport is unencrypted. Keep the server on trusted private networks and avoid exposing port 9002 to the Internet. Pointer visibility in remote desktop and screen-sharing sessions depends on the viewer's cursor capture.
 
-## Screenshots
+## Z Mic setup (experimental)
 
-Screenshots for the Windows dashboard, mobile home screen, and mobile touchpad will be added here.
+The v1.1.0 release provides Windows downloads only. [Build the mobile app from source](mobile/README.md) for Android or iOS. Microphone streaming is unavailable in the browser.
+
+1. Install [VB-CABLE](https://vb-audio.com/Cable/) on Windows and restart the PC.
+2. Pair from the mobile app, open **Mikrofon**, tap the microphone and approve sharing.
+3. Select **CABLE Output** as the microphone in your call or recording app. Z-Remote sends audio to **CABLE Input**. Tap the microphone again to stop.
+
+Audio travels unencrypted over the local network. Use a trusted private network and keep pairing QR codes and PINs out of screenshots.
 
 ## Build and run
 
@@ -64,3 +74,5 @@ For Android and iOS, use Flutter 3.50.1 and see the [mobile build guide](mobile/
 See the [contribution guide](CONTRIBUTING.md), [release checklist](RELEASE_TEST_CHECKLIST.md), [changelog](CHANGELOG.md) and [security policy](SECURITY.md).
 
 Z-Remote is available under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for project attribution. Third-party dependencies retain their own licenses.
+
+Developed by Muhammet Ali Kıtır at [Zift Studio](https://ziftstudio.site/). [Developer portfolio](https://muhammetalikitir.com/)

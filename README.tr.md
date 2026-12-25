@@ -4,20 +4,42 @@
 
 Telefonunu aynı yerel ağdaki bir Windows bilgisayarın kumandasına dönüştür. [English](README.md)
 
-Sürüm 1.1.0 · [Yeni özellikler ve Z Mic kurulumu](docs/publication/v1.1.0.md)
+**v1.1.0 · Windows x64** &nbsp; [Kurulumu indir](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/Z-Remote-1.1.0-Windows-x64-Setup.exe) · [Taşınabilir ZIP](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/Z-Remote-1.1.0-Windows-x64-Portable.zip) · [SHA-256](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/SHA256SUMS.txt)
 
-Muhammet Ali Kıtır tarafından [Zift Studio](https://ziftstudio.site/) çatısı altında geliştirildi. [Geliştirici portföyü](https://muhammetalikitir.com/)
+**Hemen dene** · Windows’ta Z-Remote’u aç ve telefonunun kamerasıyla QR kodu okut. Fare, klavye ve medya kumandaları tarayıcıda çalışır. Hesap gerekmez. **Z Mic** için ayrıca mobil uygulama ve VB-CABLE gerekir.
 
-## Özellikler
+Fare | Klavye | Medya | Mikrofon
+:---: | :---: | :---: | :---:
+![Fare](docs/screenshots/touchpad.png) | ![Klavye](docs/screenshots/keyboard.png) | ![Medya](docs/screenshots/media.png) | ![Mikrofon](docs/screenshots/mic.png)
 
-- QR kod veya PIN ile eşleştirme, bağlı cihazları görüntüleme, erişim kaldırma ve uzaktan kontrolü duraklatma.
-- Dokunmatik yüzeyle imleç hareketi, tıklama, sürükleme ve kaydırma. Klavye ile metin ve kısayol gönderme.
-- Medya, sunum, Windows ses düzeyi, VLC ve OBS kumandaları. JSON ile özel kumandalar.
+## 1.1.0 ile neler yapabilirsin?
 
-## Kurulum ve bağlantı
+- **Pencereleri taşı.** İmleci pencerenin başlık çubuğuna getir. Genişletilmiş fare yüzeyine basılı tutup kaydır veya **Sol** düğmesini basılı tutarken diğer parmağını yüzeyde gezdir. Çift dokunarak pencereyi büyüt ya da eski boyutuna döndür. İki parmakla sayfayı kaydır.
+- **Yazma biçimini seç.** **Ayarlar → Klavye modu** menüsünde veya Klavye ekranında **Anında yaz** ile yazdıklarını etkin pencereye aktar. Mesajı önce telefonda düzenlemek için **Önce yaz, sonra gönder** seçeneğini kullan. Anlık modda bilgisayardaki imleci metnin sonunda tut. Başka bir alana geçmeden önce telefondaki metni temizle.
+- **Fotoğrafları ve slaytları ilerlet.** Medya ekranındaki **Fotoğraf**, **Ses** ve **Video** düğmeleri Windows’un Resimler, Müzik ve Videolar klasörlerini açar. Görüntüleyici veya sunum penceresi etkinken ilgili satırdaki okları kullan.
+- **Telefonunu mikrofon olarak kullan.** Z Mic açıkken fare ve klavye sekmelerine geçebilirsin. Uygulamayı arka plana aldığında ses aktarımı durur.
 
-[GitHub Releases](https://github.com/Muhammed-Ali-Ktr/z-remote/releases) sayfasından kurulum dosyasını veya taşınabilir ZIP’i indir. Dosyayı `SHA256SUMS.txt` ile doğrula. Kurulumdan sonra Başlat menüsünden Z-Remote’u aç. Taşınabilir sürüm için ZIP’i açıp `z-remote.exe` dosyasını çalıştır.
+Oynatmayı ve Windows ses düzeyini yönetebilir, VLC ve OBS kısayollarını kullanabilirsin. Windows’ta **Kumandalar** bölümünden kendi JSON kumandalarını ekleyebilirsin.
 
-Telefonu ve bilgisayarı aynı güvenilir yerel ağa bağla. Windows uygulamasında **Genel Bakış** bölümündeki QR kodu telefon kamerasıyla okut. Mobil uygulamada **Ekle** üzerinden QR kodu veya yerel adres ve PIN’i kullanabilirsin. Bağlantı şifrelenmez. Sunucu yeniden başlarsa güncel PIN ile yeniden eşleştir.
+## Kurulum ve eşleştirme
+
+1. Yukarıdaki Windows paketlerinden birini indir. Dosyanın SHA-256 değerini doğrula. Kurulum dosyasını çalıştırıp Başlat menüsünden **Z-Remote**’u aç veya ZIP’i çıkarıp `z-remote.exe` dosyasını çalıştır.
+2. Telefonu ve bilgisayarı aynı güvenilir yerel ağa bağla. Bilgisayar Ethernet, telefon Wi-Fi kullanabilir. Normal kullanımda internet gerekmez.
+3. Windows’ta **Genel Bakış** ekranını aç. Telefon kamerasıyla QR kodu okut veya mobil uygulamada **Ekle**’ye dokun. Yerel adresi ve beş dakika geçerli PIN’i elle de girebilirsin.
+4. Windows’tan bağlı cihazları görebilir, erişimi iptal edebilir veya kontrolü duraklatabilirsin. Sunucu yeniden başladığında güncel PIN ile tekrar eşleştir.
+
+## Z Mic kurulumu (deneysel)
+
+GitHub’daki v1.1.0 indirmeleri Windows içindir. Hazır bir Android veya iOS paketi yayımlanmadı. Mikrofon için [mobil uygulamayı kaynak koddan derle](mobile/README.md). Tarayıcıdan ses aktarımı desteklenmez.
+
+1. Windows’a [VB-CABLE](https://vb-audio.com/Cable/) sürücüsünü kur ve bilgisayarı yeniden başlat.
+2. Z-Remote mobil uygulamasından eşleş, **Mikrofon** sekmesine gir, mikrofon simgesine dokun ve paylaşım izni ver.
+3. Görüşme veya kayıt uygulamasında mikrofon olarak **CABLE Output** seç. Z-Remote sesi **CABLE Input** üzerinden gönderir. Paylaşımı bitirmek için mikrofon simgesine tekrar dokun.
+
+**Gizlilik** · Kontrol komutları ve ses yerel ağda şifrelenmeden iletilir. Yalnızca güvenilir özel ağları kullan. TCP 9002 bağlantı noktasını internete açma. Eşleştirme ekranını paylaşırken QR kodu ve PIN’i gizle.
+
+## Geliştirme ve katkı
 
 Derleme komutları [İngilizce README’de](README.md#build-and-run), Android ve iOS adımları [mobil derleme kılavuzunda](mobile/README.md) yer alır. Katkı ve güvenlik bildirimi için [katkı kılavuzuna](CONTRIBUTING.md) ve [güvenlik politikasına](SECURITY.md) bak. Projenin lisansı [Apache 2.0](LICENSE). Telif bilgisi [NOTICE](NOTICE) dosyasında yer alır. Üçüncü taraf bağımlılıkların kendi lisansları geçerlidir.
+
+Muhammet Ali Kıtır tarafından [Zift Studio](https://ziftstudio.site/) çatısı altında geliştirildi. [Geliştirici portföyü](https://muhammetalikitir.com/)
