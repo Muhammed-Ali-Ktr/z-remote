@@ -4,6 +4,8 @@
 
 Turn your phone or mobile browser into a remote control for a Windows PC on the same local network. [Türkçe](README.tr.md)
 
+**Android 7.0+** · [Download signed APK](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/Z-Remote-1.1.0-Android.apk) · [SHA-256](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/Z-Remote-1.1.0-Android.apk.sha256)
+
 **v1.1.0 · Windows x64** &nbsp; [Download installer](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/Z-Remote-1.1.0-Windows-x64-Setup.exe) · [Portable ZIP](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/Z-Remote-1.1.0-Windows-x64-Portable.zip) · [SHA-256](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/SHA256SUMS.txt)
 
 **Try it now** · Open Z-Remote on Windows and scan the QR code with your phone camera. The touchpad, keyboard and media controls work in the browser without an account. **Z Mic** also requires the mobile app and VB-CABLE.
@@ -41,7 +43,9 @@ The local connection uses HTTP and WebSocket. PIN pairing authorizes devices, an
 
 ## Z Mic setup (experimental)
 
-The v1.1.0 release provides Windows downloads only. [Build the mobile app from source](mobile/README.md) for Android or iOS. Microphone streaming is unavailable in the browser.
+Install the signed APK above on Android. For iOS, [build the app from source](mobile/README.md). Microphone streaming is unavailable in the browser.
+
+If you installed the test APK, uninstall it first because the signing keys differ. This clears saved computers. Pair again by scanning the QR code after installation.
 
 1. Install [VB-CABLE](https://vb-audio.com/Cable/) on Windows and restart the PC.
 2. Pair from the mobile app, open **Mikrofon**, tap the microphone and approve sharing.

@@ -4,6 +4,8 @@
 
 Telefonunu aynı yerel ağdaki bir Windows bilgisayarın kumandasına dönüştür. [English](README.md)
 
+**Android 7.0+** · [İmzalı APK’yı indir](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/Z-Remote-1.1.0-Android.apk) · [SHA-256](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/Z-Remote-1.1.0-Android.apk.sha256)
+
 **v1.1.0 · Windows x64** &nbsp; [Kurulumu indir](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/Z-Remote-1.1.0-Windows-x64-Setup.exe) · [Taşınabilir ZIP](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/Z-Remote-1.1.0-Windows-x64-Portable.zip) · [SHA-256](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/SHA256SUMS.txt)
 
 **Hemen dene** · Windows’ta Z-Remote’u aç ve telefonunun kamerasıyla QR kodu okut. Fare, klavye ve medya kumandaları tarayıcıda çalışır. Hesap gerekmez. **Z Mic** için ayrıca mobil uygulama ve VB-CABLE gerekir.
@@ -30,7 +32,9 @@ Oynatmayı ve Windows ses düzeyini yönetebilir, VLC ve OBS kısayollarını ku
 
 ## Z Mic kurulumu (deneysel)
 
-GitHub’daki v1.1.0 indirmeleri Windows içindir. Hazır bir Android veya iOS paketi yayımlanmadı. Mikrofon için [mobil uygulamayı kaynak koddan derle](mobile/README.md). Tarayıcıdan ses aktarımı desteklenmez.
+Android için yukarıdaki imzalı APK’yı kur. iOS için [mobil uygulamayı kaynak koddan derle](mobile/README.md). Tarayıcıdan ses aktarımı desteklenmez.
+
+Telefonunda test APK’sı kuruluysa imza farklı olduğu için önce onu kaldır. Kaldırma işlemi kayıtlı bilgisayarları siler. Kurulumdan sonra QR kodla yeniden eşleştir.
 
 1. Windows’a [VB-CABLE](https://vb-audio.com/Cable/) sürücüsünü kur ve bilgisayarı yeniden başlat.
 2. Z-Remote mobil uygulamasından eşleş, **Mikrofon** sekmesine gir, mikrofon simgesine dokun ve paylaşım izni ver.
