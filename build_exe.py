@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parent
 
 
 def build() -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     ico_path = generate_icons()
     cmd = [
         sys.executable,
