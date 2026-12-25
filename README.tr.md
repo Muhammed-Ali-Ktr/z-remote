@@ -4,9 +4,9 @@
 
 Telefonunu aynı yerel ağdaki bir Windows bilgisayarın kumandasına dönüştür. [English](README.md)
 
-**Android 7.0+** · [İmzalı APK’yı indir](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/Z-Remote-1.1.0-Android.apk) · [SHA-256](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/Z-Remote-1.1.0-Android.apk.sha256)
+**Android 7.0+** · [İmzalı APK’yı indir](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.2.0/Z-Remote-1.2.0-Android.apk) · [SHA-256](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.2.0/Z-Remote-1.2.0-Android.apk.sha256)
 
-**v1.1.0 · Windows x64** &nbsp; [Kurulumu indir](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/Z-Remote-1.1.0-Windows-x64-Setup.exe) · [Taşınabilir ZIP](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/Z-Remote-1.1.0-Windows-x64-Portable.zip) · [SHA-256](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/SHA256SUMS.txt)
+**v1.2.0 · Windows x64** &nbsp; [Kurulumu indir](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.2.0/Z-Remote-1.2.0-Windows-x64-Setup.exe) · [Taşınabilir ZIP](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.2.0/Z-Remote-1.2.0-Windows-x64-Portable.zip) · [SHA-256](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.2.0/SHA256SUMS.txt)
 
 **Hemen dene** · Windows’ta Z-Remote’u aç ve telefonunun kamerasıyla QR kodu okut. Fare, klavye ve medya kumandaları tarayıcıda çalışır. Hesap gerekmez. **Z Mic** için ayrıca mobil uygulama ve VB-CABLE gerekir.
 
@@ -14,12 +14,12 @@ Fare | Klavye | Medya | Mikrofon
 :---: | :---: | :---: | :---:
 ![Fare](docs/screenshots/touchpad.png) | ![Klavye](docs/screenshots/keyboard.png) | ![Medya](docs/screenshots/media.png) | ![Mikrofon](docs/screenshots/mic.png)
 
-## 1.1.0 ile neler yapabilirsin?
+## 1.2.0 ile neler yapabilirsin?
 
 - **Pencereleri taşı.** İmleci pencerenin başlık çubuğuna getir. Genişletilmiş fare yüzeyine basılı tutup kaydır veya **Sol** düğmesini basılı tutarken diğer parmağını yüzeyde gezdir. Çift dokunarak pencereyi büyüt ya da eski boyutuna döndür. İki parmakla sayfayı kaydır.
 - **Yazma biçimini seç.** **Ayarlar → Klavye modu** menüsünde veya Klavye ekranında **Anında yaz** ile yazdıklarını etkin pencereye aktar. Mesajı önce telefonda düzenlemek için **Önce yaz, sonra gönder** seçeneğini kullan. Anlık modda bilgisayardaki imleci metnin sonunda tut. Başka bir alana geçmeden önce telefondaki metni temizle.
 - **Fotoğrafları ve slaytları ilerlet.** Medya ekranındaki **Fotoğraf**, **Ses** ve **Video** düğmeleri Windows’un Resimler, Müzik ve Videolar klasörlerini açar. Görüntüleyici veya sunum penceresi etkinken ilgili satırdaki okları kullan.
-- **Telefonunu mikrofon olarak kullan.** Z Mic açıkken fare ve klavye sekmelerine geçebilirsin. Uygulamayı arka plana aldığında ses aktarımı durur.
+- **Telefonunu mikrofon olarak kullan.** Z Mic açıkken fare ve klavye sekmelerine geçebilirsin. Android’de paylaşımı uygulama açıkken başlat ve bildirimlere izin ver. Ekranı kilitlesen veya uygulamayı son uygulamalardan kaldırsan bile yayın sürer. Bildirimdeki **Durdur** düğmesiyle veya mikrofon simgesiyle yayını bitir. iOS’ta uygulama ön planda kalmalıdır.
 
 Oynatmayı ve Windows ses düzeyini yönetebilir, VLC ve OBS kısayollarını kullanabilirsin. Windows’ta **Kumandalar** bölümünden kendi JSON kumandalarını ekleyebilirsin.
 

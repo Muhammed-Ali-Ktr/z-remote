@@ -5,6 +5,8 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+dependencies { implementation("com.squareup.okhttp3:okhttp:4.12.0") }
+
 val signing = Properties()
 val keyFile = rootProject.file("key.properties")
 if (keyFile.exists()) keyFile.inputStream().use { signing.load(it) }

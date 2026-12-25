@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+- Android Z Mic keeps streaming while the screen is locked or the app is dismissed from Recents.
+- Require notifications, provide a Stop action and release the microphone on disconnect.
+- Keep compatibility with the 1.1.0 Windows server.
+
 ## 1.1.0
 
 - Expand the touchpad and support long press or left-button drag.

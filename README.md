@@ -4,9 +4,9 @@
 
 Turn your phone or mobile browser into a remote control for a Windows PC on the same local network. [Türkçe](README.tr.md)
 
-**Android 7.0+** · [Download signed APK](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/Z-Remote-1.1.0-Android.apk) · [SHA-256](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/Z-Remote-1.1.0-Android.apk.sha256)
+**Android 7.0+** · [Download signed APK](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.2.0/Z-Remote-1.2.0-Android.apk) · [SHA-256](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.2.0/Z-Remote-1.2.0-Android.apk.sha256)
 
-**v1.1.0 · Windows x64** &nbsp; [Download installer](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/Z-Remote-1.1.0-Windows-x64-Setup.exe) · [Portable ZIP](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/Z-Remote-1.1.0-Windows-x64-Portable.zip) · [SHA-256](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/SHA256SUMS.txt)
+**v1.2.0 · Windows x64** &nbsp; [Download installer](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.2.0/Z-Remote-1.2.0-Windows-x64-Setup.exe) · [Portable ZIP](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.2.0/Z-Remote-1.2.0-Windows-x64-Portable.zip) · [SHA-256](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.2.0/SHA256SUMS.txt)
 
 **Try it now** · Open Z-Remote on Windows and scan the QR code with your phone camera. The touchpad, keyboard and media controls work in the browser without an account. **Z Mic** also requires the mobile app and VB-CABLE.
 
@@ -14,12 +14,12 @@ Touchpad | Keyboard | Media | Microphone
 :---: | :---: | :---: | :---:
 ![Touchpad](docs/screenshots/touchpad.png) | ![Keyboard](docs/screenshots/keyboard.png) | ![Media](docs/screenshots/media.png) | ![Microphone](docs/screenshots/mic.png)
 
-## What’s new in 1.1.0
+## Features in 1.2.0
 
 - **Move a window.** Point at its title bar, then press and hold on the expanded touchpad and drag. You can also hold **Sol** with one finger and move another across the pad. Double-tap to maximize or restore. Scroll with two fingers.
 - **Choose how to type.** In **Ayarlar → Klavye modu** or on the keyboard screen, choose **Anında yaz** for live typing or **Önce yaz, sonra gönder** to edit a draft before sending it. In live mode, keep the PC cursor at the end of the text and clear the phone field before changing targets.
 - **Browse photos and slides.** The **Fotoğraf**, **Ses** and **Video** buttons open the Windows Pictures, Music and Videos folders. Focus the viewer or presentation on the PC and use the arrows on the corresponding row.
-- **Use your phone as a microphone.** Z Mic stays on while you switch between remote tabs. Sending the app to the background stops sharing.
+- **Use your phone as a microphone.** Z Mic stays on while you switch between remote tabs. On Android, start sharing in the app and allow notifications. Streaming continues when you lock the screen or swipe the app away. Tap **Durdur** in the notification or the microphone button in the app to stop. On iOS, keep the app in the foreground.
 
 You can also control playback and Windows volume, use VLC and OBS shortcuts, lock or sleep the PC, and add custom JSON remotes. From Windows, view paired devices, revoke access or pause control.
 

@@ -4,11 +4,13 @@ Android ve iOS uygulaması aynı Flutter arayüzünü kullanır. Kayıtlı bilgi
 
 Windows uygulamasını başlatın. Telefonda **Ekle** ile QR kodu okutun veya yerel adresi girin. Kayıtlı bilgisayara dokunarak kontrol ekranını açabilirsiniz. VLC ve OBS kısayolları bilgisayardaki etkin pencereye gönderilir.
 
-## Android 1.1.0
+## Android 1.2.0
 
-**Android 7.0+** · [İmzalı APK’yı indir](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/Z-Remote-1.1.0-Android.apk) · [SHA-256](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.1.0/Z-Remote-1.1.0-Android.apk.sha256)
+**Android 7.0+** · [İmzalı APK’yı indir](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.2.0/Z-Remote-1.2.0-Android.apk) · [SHA-256](https://github.com/Muhammed-Ali-Ktr/z-remote/releases/download/v1.2.0/Z-Remote-1.2.0-Android.apk.sha256)
 
 Telefonunda test APK’sı kuruluysa imza farklı olduğu için önce onu kaldır. Kaldırma işlemi kayıtlı bilgisayarları siler. Kurulumdan sonra QR kodla yeniden eşleştir.
+
+Android’de paylaşımı uygulama açıkken başlat ve bildirimlere izin ver. Ekranı kilitlesen veya uygulamayı son uygulamalardan kaldırsan bile yayın sürer. Bildirimdeki **Durdur** düğmesiyle veya mikrofon simgesiyle yayını bitir. iOS’ta uygulama ön planda kalmalıdır.
 
 ## Geliştirme
 
